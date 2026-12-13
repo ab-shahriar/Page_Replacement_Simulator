@@ -68,7 +68,8 @@ def simulate(reference_string, frame_count, algorithm):
 
 
 def fifo(reference_string, frame_count):
-    return simulate(reference_string, frame_count, "FIFO")
+    result = simulate(reference_string, frame_count, "FIFO")
+    return result
 
 
 def lru(reference_string, frame_count):
@@ -80,18 +81,38 @@ def optimal(reference_string, frame_count):
 
 
 if __name__ == "__main__":
+
     pages = [7, 0, 1, 2, 0, 3, 0, 4]
     frame_count = 3
-    for name, result in (
-        ("FIFO", fifo(pages, frame_count)),
-        ("LRU", lru(pages, frame_count)),
-        ("OPTIMAL", optimal(pages, frame_count))
-    ):
-        print(f"\n{name}")
+
+    algorithms = [
+        ("FIFO", fifo),
+        ("LRU", lru),
+        ("OPTIMAL", optimal)
+    ]
+
+    for name, algorithm in algorithms:
+
+        result = algorithm(pages, frame_count)
+
+        print(f"\n{name} Page Replacement")
+        print("-" * 50)
+
         print("Step\tPage\tFrames\t\tStatus\tReplaced")
+
         for step in result["steps"]:
-            print(step["step"], step["page"], step["frames"],
-                  step["status"], step["replaced"], sep="\t")
-        print("Total Hits:", result["hits"])
+            print(
+                step["step"],
+                step["page"],
+                step["frames"],
+                step["status"],
+                step["replaced"],
+                sep="\t"
+            )
+
+        print("\nTotal Hits:", result["hits"])
         print("Total Faults:", result["faults"])
-        print(f"Page Fault Ratio: {result['fault_ratio']:.2%}")
+
+        print(
+            f"Page Fault Ratio: {result['fault_ratio']:.2%}"
+        )
